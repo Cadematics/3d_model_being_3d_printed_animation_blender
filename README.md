@@ -6,7 +6,7 @@
 
 [![FreeCAD](https://img.shields.io/badge/CAD-FreeCAD_Parametric-blue?style=for-the-badge)](CoreXY_3D_Printer.FCStd)
 [![Blender](https://img.shields.io/badge/Simulation-Blender_4.0+_Eevee-orange?style=for-the-badge)](gcode_animate.py)
-[![G-Code](https://img.shields.io/badge/Toolpaths-PrusaSlicer_%2F_Custom_G--Code-00b894?style=for-the-badge)](gcode_parser.py)
+[![G-Code](https://img.shields.io/badge/Toolpaths-Any_Standard_G--Code-00b894?style=for-the-badge)](gcode_parser.py)
 [![Collisions](https://img.shields.io/badge/Sweep_Check-0_Collisions_%2F_154_Solids-2ecc71?style=for-the-badge)](#engineering--architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)](#license)
 
@@ -22,7 +22,7 @@
 
 ## From 3D Model to Live Print — Step by Step
 
-Drop any `.stl` mesh into the pipeline, run two commands, and get a physically synchronized Blender digital twin printing your exact toolpath layer by layer.
+Drop **any `.gcode` file** (from your slicer of choice or custom toolpath generator) into a single command to build a physically synchronized Blender digital twin — then open the `.blend` file to customize camera angles, lighting, and nozzle size, and render your own 3D printing animations.
 
 ### 1. Input 3D Model → Sliced G-Code Toolpath
 
@@ -31,27 +31,25 @@ Drop any `.stl` mesh into the pipeline, run two commands, and get a physically s
 | <img src="media/stage1_stl_model.png" alt="Parametric twisted vase STL mesh" width="100%"/> | <img src="media/stage2_toolpath_gcode.png" alt="Sliced G-code toolpath rendered by layer height" width="100%"/> |
 | Watertight parametric mesh · **9,360 triangles** · `64 × 64 × 64 mm` | Continuous spiral toolpath · **17,647 moves** · **28.3 m** extruded bead |
 
-### 2. Run the Pipeline (2 Commands)
+### 2. Generate the Animated Blender Scene (1 Command)
+
+Pass any `.gcode` file to `gcode_animate.py` — it automatically imports the 9 rigid-body `.glb` assemblies, rigs the CoreXY kinematics, parses & centers the toolpath, and saves a render-ready `.blend` file:
 
 ```bash
-# Step 1 — Slice any .stl using the centered 250×250 CoreXY slicer profile
-flatpak run --command=prusa-slicer com.prusa3d.PrusaSlicer \
-  --load corexy_blender.ini \
-  --spiral-vase --nozzle-diameter 0.8 --layer-height 0.5 --first-layer-height 0.5 \
-  --perimeters 1 --top-solid-layers 0 --bottom-solid-layers 1 --fill-density 0% \
-  --export-gcode --output twisted_vase.gcode \
-  twisted_vase.stl
-
-# Step 2 — Import the 9 rigid-body .glb assemblies, rig kinematics, and animate the G-code
+# Build the fully rigged & animated Blender scene from any .gcode file
 blender --background --python gcode_animate.py -- twisted_vase.gcode
+
+# Open in Blender to preview, animate cameras, tweak lighting/nozzle, and render
+blender twisted_vase.blend
 ```
 
 ```text
-Slicing result exported to twisted_vase.gcode
   [gcode_parser] Auto-centered by (0.00, 0.00) mm | Kept 17647 moves
   Parsed 17647 moves | Total extruded length: 28339.5 mm | Max Z: 64.00 mm | Cum E: 4718.94 mm
 Saved complete rigged & animated Blender scene -> twisted_vase.blend
 ```
+
+> Once open in Blender, press **Spacebar** to watch the print live, switch between `Studio_Camera` and `Nozzle_Macro_Camera` (or keyframe your own camera orbit), and hit **Render Animation** (`Ctrl + F12`).
 
 ### 3. Synchronized Extrusion & Final Print Output
 
@@ -85,7 +83,7 @@ Designed as an end-to-end mechanical CAD and computational simulation pipeline �
 ```mermaid
 flowchart LR
     A["FreeCAD Master Assembly<br/>CoreXY_3D_Printer.FCStd<br/>(154 Solids · 0 Collisions)"] -->|export_for_blender.py| B["9 Rigid-Body .glb Meshes<br/>+ export_manifest.json<br/>(Exact Pivot Origins)"]
-    C["3D Model (.stl)"] -->|PrusaSlicer CLI<br/>corexy_blender.ini| D["Toolpath (.gcode)<br/>G0/G1 · G2/G3 · M82/M83"]
+    C["3D Model (.stl)"] -->|Any Slicer or<br/>Toolpath Script| D["Any G-Code (.gcode)<br/>G0/G1 · G2/G3 · M82/M83"]
     B --> E["Blender Scene Builder<br/>gcode_animate.py"]
     D -->|gcode_parser.py| E
     E --> F["Synchronized CoreXY Rig<br/>+ Variable-Nozzle GeoNodes<br/>+ Eevee Studio Scene"]
@@ -108,28 +106,23 @@ flowchart LR
 ### Requirements
 
 - **Blender 4.0+** *(tested on 4.0.2 — runs smoothly on CPU/integrated graphics with Eevee)*
-- **PrusaSlicer** *(optional — only needed to slice your own `.stl` files)*
 - **FreeCAD** *(optional — only needed if editing `CoreXY_3D_Printer.FCStd` or re-exporting `.glb` parts)*
 
 ### Usage
 
 ```bash
-# 1. Animate any included or custom .gcode file immediately
-blender --background --python gcode_animate.py -- twisted_vase.gcode
+# 1. Generate a rigged & animated .blend file from any .gcode file
+blender --background --python gcode_animate.py -- path/to/your_model.gcode
 
-# 2. Or slice your own standard FDM part with the included 250×250 profile
-flatpak run --command=prusa-slicer com.prusa3d.PrusaSlicer \
-  --load corexy_blender.ini \
-  --export-gcode --output my_part.gcode \
-  my_part.stl
-
-blender --background --python gcode_animate.py -- my_part.gcode
-
-# 3. Open the generated .blend file in Blender and press Spacebar to play!
-blender my_part.blend
+# 2. Open the generated .blend file in Blender
+blender your_model.blend
 ```
 
-> **Tip:** To inspect or customize extrusion thickness live, select **`Printed_Mesh`** in Blender → **Modifier Properties** → **`Variable_Nozzle_Bead`** and drag `Nozzle_Diameter` or `Layer_Aspect_Ratio`.
+Inside Blender you can:
+- **Play & scrub** the synchronized print timeline (`Frames 1–250`)
+- **Move or animate cameras** (`Studio_Camera`, `Nozzle_Macro_Camera`, or add your own orbit/dolly shots)
+- **Adjust extrusion live** — select **`Printed_Mesh`** → **Modifier Properties** → **`Variable_Nozzle_Bead`** and drag `Nozzle_Diameter` or `Layer_Aspect_Ratio`
+- **Render** stills (`F12`) or full animations (`Ctrl + F12`) using the pre-configured Eevee studio lighting
 
 ---
 
@@ -142,7 +135,7 @@ blender my_part.blend
 | [`blender_export/`](blender_export/) | Pre-exported kinematic `.glb` assemblies and [`export_manifest.json`](blender_export/export_manifest.json) |
 | [`gcode_parser.py`](gcode_parser.py) | Standalone G-code parser (`M82`/`M83`, `G2`/`G3` arcs, auto-centering) |
 | [`gcode_animate.py`](gcode_animate.py) | Blender rig builder, CoreXY animator, Variable-Nozzle Geometry Nodes, and studio lighting |
-| [`corexy_blender.ini`](corexy_blender.ini) | PrusaSlicer CLI profile pre-configured for the centered `250 × 250 mm` build plate |
+| [`corexy_blender.ini`](corexy_blender.ini) | Optional slicer config profile for a centered `250 × 250 mm` build plate |
 | [`twisted_vase.stl`](twisted_vase.stl) / [`twisted_vase.gcode`](twisted_vase.gcode) | Demo 3D model and sliced toolpath featured above (also includes `curved_iga_test.gcode` & `test_spiral_vase.gcode`) |
 
 ---
