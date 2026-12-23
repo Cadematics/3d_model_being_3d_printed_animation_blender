@@ -26,10 +26,10 @@ Drop **any `.gcode` file** (from your slicer of choice or custom toolpath genera
 
 ### 1. Input 3D Model → Sliced G-Code Toolpath
 
-| **1. Raw 3D Model (`twisted_vase.stl`)** | **2. Sliced G-Code Toolpath (`twisted_vase.gcode`)** |
+| **1. Raw 3D Model ([`twisted_vase.stl`](twisted_vase.stl))** | **2. Sliced G-Code Toolpath ([`twisted_vase.gcode`](twisted_vase.gcode))** |
 | :---: | :---: |
-| <img src="media/stage1_stl_model.png" alt="Parametric twisted vase STL mesh" width="100%"/> | <img src="media/stage2_toolpath_gcode.png" alt="Sliced G-code toolpath rendered by layer height" width="100%"/> |
-| Watertight parametric mesh · **9,360 triangles** · `64 × 64 × 64 mm` | Continuous spiral toolpath · **17,647 moves** · **28.3 m** extruded bead |
+| <a href="twisted_vase.stl"><img src="media/stl_turntable.gif" alt="360-degree rotating 3D model preview of twisted_vase.stl" width="100%"/></a> | <img src="media/stage2_toolpath_gcode.png" alt="Sliced G-code toolpath rendered by layer height" width="100%"/> |
+| **Click model above** to rotate, pan & zoom in GitHub's built-in 3D viewer · `72.4 × 70.3 × 64.0 mm` | Continuous spiral toolpath · **17,647 moves** · **28.3 m** extruded bead |
 
 ### 2. Generate the Animated Blender Scene (1 Command)
 
@@ -49,9 +49,25 @@ blender twisted_vase.blend
 Saved complete rigged & animated Blender scene -> twisted_vase.blend
 ```
 
-> Once open in Blender, press **Spacebar** to watch the print live, switch between `Studio_Camera` and `Nozzle_Macro_Camera` (or keyframe your own camera orbit), and hit **Render Animation** (`Ctrl + F12`).
+> Once open in Blender, press **Spacebar** to watch the print live, switch between the 5 pre-rigged cameras (`Ctrl + Numpad 0` on any camera), or keyframe your own camera moves, and hit **Render Animation** (`Ctrl + F12`).
 
-### 3. Synchronized Extrusion & Final Print Output
+### 3. Built-In 5-Camera Rig
+
+Every generated `.blend` file comes pre-rigged with **5 production cameras** — including kinematic cameras mounted directly to the moving toolhead and descending build plate so you can cut dynamic multi-angle print timelapses right out of the box:
+
+<div align="center">
+<img src="media/camera_angles.png" alt="Three kinematic Blender camera angles: Nozzle_Follow_Camera, Bed_Corner_Camera, and Bed_Front_Camera" width="100%"/>
+</div>
+
+| Camera | Mount / Behavior | Best Used For |
+| :--- | :--- | :--- |
+| **`Studio_Camera`** *(default)* | Fixed 3/4 hero angle | Full-machine print timelapses |
+| **`Nozzle_Macro_Camera`** | Fixed macro at nozzle Z-plane | Close-up layer-by-layer growth verification |
+| **`Nozzle_Follow_Camera`** | Parented to `Toolhead_X` *(moves with nozzle XY)* | Action close-ups riding alongside the brass nozzle |
+| **`Bed_Corner_Camera`** | Parented to `Bed_Z` *(front-left PEI corner)* | Build-plate POV where the print stays grounded as the gantry climbs |
+| **`Bed_Front_Camera`** | Parented to `Bed_Z` *(front-center PEI edge)* | Symmetrical front-elevation printing shots |
+
+### 4. Synchronized Extrusion & Final Print Output
 
 | **Live Nozzle-to-Bead Sync (`≤ 0.0024 mm` XY error)** | **Completed Print on PEI Build Plate** |
 | :---: | :---: |
@@ -120,7 +136,7 @@ blender your_model.blend
 
 Inside Blender you can:
 - **Play & scrub** the synchronized print timeline (`Frames 1–250`)
-- **Move or animate cameras** (`Studio_Camera`, `Nozzle_Macro_Camera`, or add your own orbit/dolly shots)
+- **Switch or animate cameras** — choose from `Studio_Camera`, `Nozzle_Macro_Camera`, `Nozzle_Follow_Camera`, `Bed_Corner_Camera`, or `Bed_Front_Camera` (select any camera and press `Ctrl + Numpad 0`), or add your own orbit/dolly shots
 - **Adjust extrusion live** — select **`Printed_Mesh`** → **Modifier Properties** → **`Variable_Nozzle_Bead`** and drag `Nozzle_Diameter` or `Layer_Aspect_Ratio`
 - **Render** stills (`F12`) or full animations (`Ctrl + F12`) using the pre-configured Eevee studio lighting
 
@@ -134,7 +150,7 @@ Inside Blender you can:
 | [`export_for_blender.py`](export_for_blender.py) | Custom FreeCAD → glTF 2.0 (`.glb`) rigid-body exporter + alignment manifest |
 | [`blender_export/`](blender_export/) | Pre-exported kinematic `.glb` assemblies and [`export_manifest.json`](blender_export/export_manifest.json) |
 | [`gcode_parser.py`](gcode_parser.py) | Standalone G-code parser (`M82`/`M83`, `G2`/`G3` arcs, auto-centering) |
-| [`gcode_animate.py`](gcode_animate.py) | Blender rig builder, CoreXY animator, Variable-Nozzle Geometry Nodes, and studio lighting |
+| [`gcode_animate.py`](gcode_animate.py) | Blender rig builder, CoreXY animator, 5-camera rig, Variable-Nozzle Geometry Nodes, and studio lighting |
 | [`corexy_blender.ini`](corexy_blender.ini) | Optional slicer config profile for a centered `250 × 250 mm` build plate |
 | [`twisted_vase.stl`](twisted_vase.stl) / [`twisted_vase.gcode`](twisted_vase.gcode) | Demo 3D model and sliced toolpath featured above (also includes `curved_iga_test.gcode` & `test_spiral_vase.gcode`) |
 

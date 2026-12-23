@@ -682,8 +682,8 @@ def animate_printer_from_moves(
 # ==============================================================================
 # Phase 4: Studio Camera, Soft Key/Rim Lighting, Backdrop & Eevee Configuration
 # ==============================================================================
-def setup_studio_and_eevee():
-    """Configure clean studio lighting, angled camera on nozzle & bed, and Eevee."""
+def setup_studio_and_eevee(imported=None):
+    """Configure clean studio lighting, multi-camera rig (studio, macro, nozzle-follow, bed-corner, bed-front), and Eevee."""
     scene = bpy.context.scene
     col_studio = bpy.data.collections.new("Studio_Setup")
     scene.collection.children.link(col_studio)
@@ -801,7 +801,54 @@ def setup_studio_and_eevee():
     aim_at(macro_obj, (0.0, 0.0, 0.270))
     col_studio.objects.link(macro_obj)
 
-    return cam_obj, macro_obj
+    cameras = [cam_obj, macro_obj]
+
+    if imported:
+        # 3. Nozzle-Follow Camera — parented to Toolhead_X so it tracks every XY move with the nozzle
+        toolhead_x = imported.get("Toolhead_X")
+        if toolhead_x is not None:
+            nf_data = bpy.data.cameras.new("Nozzle_Follow_Camera")
+            nf_data.lens = 42.0
+            nf_data.clip_start = 0.002
+            nf_data.clip_end = 50.0
+            nf_obj = bpy.data.objects.new("Nozzle_Follow_Camera", nf_data)
+            nf_obj.parent = toolhead_x
+            nf_obj.matrix_parent_inverse.identity()
+            nf_obj.location = (-0.055, -0.095, 0.282)
+            aim_at(nf_obj, (0.0, 0.0, 0.268))
+            col_studio.objects.link(nf_obj)
+            cameras.append(nf_obj)
+
+        # 4 & 5. Bed-Mounted Cameras — parented to Bed_Z so they ride downward with the build plate
+        bed_z = imported.get("Bed_Z")
+        if bed_z is not None:
+            # Bed Corner Camera (front-left corner of the 250x250 mm PEI bed)
+            bc_data = bpy.data.cameras.new("Bed_Corner_Camera")
+            bc_data.lens = 26.0
+            bc_data.clip_start = 0.002
+            bc_data.clip_end = 50.0
+            bc_obj = bpy.data.objects.new("Bed_Corner_Camera", bc_data)
+            bc_obj.parent = bed_z
+            bc_obj.matrix_parent_inverse.identity()
+            bc_obj.location = (-0.112, -0.112, 0.024)
+            aim_at(bc_obj, (0.0, 0.0, 0.036))
+            col_studio.objects.link(bc_obj)
+            cameras.append(bc_obj)
+
+            # Bed Front Camera (front-center edge of the PEI bed looking straight at the print)
+            bf_data = bpy.data.cameras.new("Bed_Front_Camera")
+            bf_data.lens = 28.0
+            bf_data.clip_start = 0.002
+            bf_data.clip_end = 50.0
+            bf_obj = bpy.data.objects.new("Bed_Front_Camera", bf_data)
+            bf_obj.parent = bed_z
+            bf_obj.matrix_parent_inverse.identity()
+            bf_obj.location = (0.0, -0.122, 0.026)
+            aim_at(bf_obj, (0.0, 0.0, 0.036))
+            col_studio.objects.link(bf_obj)
+            cameras.append(bf_obj)
+
+    return tuple(cameras)
 
 
 def embed_script_in_blend():
@@ -858,8 +905,8 @@ def run_pipeline(gcode_path=None, save_blend_path=BLEND_OUTPUT_PATH):
     mod, socket_ids = attach_variable_nozzle_geonodes(curve_obj)
     animate_printer_from_moves(moves, imported, curve_obj, mod, socket_ids)
 
-    print("=== Phase 4: Studio Camera, Lighting & Eevee Setup ===")
-    setup_studio_and_eevee()
+    print("=== Phase 4: Studio Multi-Camera Rig, Lighting & Eevee Setup ===")
+    setup_studio_and_eevee(imported)
     embed_script_in_blend()
 
     # Park playhead at frame 150 (60% printed) for immediate visual inspection when opened!
