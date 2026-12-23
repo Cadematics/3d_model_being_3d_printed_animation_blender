@@ -1,0 +1,167 @@
+{
+  "document": "CoreXY_3D_Printer",
+  "format": "glTF 2.0 Binary (.glb)",
+  "scale_note": "glTF coordinates are in meters (1 mm = 0.001 m), Y-up. Blender's built-in glTF importer automatically restores Z-up at 1:1 exact world coordinates.",
+  "homing_coordinates_mm": {
+    "nozzle_tip_bottom_world": [
+      0.0,
+      0.0,
+      275.5
+    ],
+    "pei_top_surface_z": 275.0,
+    "gcode_origin_center_world": [
+      0.0,
+      0.0,
+      275.0
+    ],
+    "gcode_origin_front_left_world": [
+      -125.0,
+      -125.0,
+      275.0
+    ],
+    "build_volume_mm": [
+      250.0,
+      250.0,
+      250.0
+    ]
+  },
+  "homing_coordinates_blender_m": {
+    "nozzle_tip_bottom_world": [
+      0.0,
+      0.0,
+      0.2755
+    ],
+    "pei_top_surface_z": 0.275,
+    "gcode_origin_center_world": [
+      0.0,
+      0.0,
+      0.275
+    ],
+    "gcode_origin_front_left_world": [
+      -0.125,
+      -0.125,
+      0.275
+    ]
+  },
+  "part_origins_mm": {
+    "Frame_Static": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Bed_Z": [
+      0.0,
+      0.0,
+      275.0
+    ],
+    "Y_Gantry": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Toolhead_X": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Leadscrew_Left": [
+      -142.0,
+      0.0,
+      -48.0
+    ],
+    "Leadscrew_Right": [
+      142.0,
+      0.0,
+      -48.0
+    ],
+    "Extruder_Gear": [
+      -6.2,
+      0.0,
+      356.0
+    ],
+    "Filament_Spool": [
+      0.0,
+      248.0,
+      350.0
+    ],
+    "Nozzle_Tip": [
+      0.0,
+      0.0,
+      275.5
+    ]
+  },
+  "files": [
+    {
+      "container": "Frame_Static",
+      "file": "Frame_Static.glb",
+      "format": "GLB",
+      "size_kb": 1423.78,
+      "meshes": 90,
+      "materials": 18
+    },
+    {
+      "container": "Bed_Z",
+      "file": "Bed_Z.glb",
+      "format": "GLB",
+      "size_kb": 530.91,
+      "meshes": 22,
+      "materials": 13
+    },
+    {
+      "container": "Y_Gantry",
+      "file": "Y_Gantry.glb",
+      "format": "GLB",
+      "size_kb": 690.73,
+      "meshes": 14,
+      "materials": 8
+    },
+    {
+      "container": "Toolhead_X",
+      "file": "Toolhead_X.glb",
+      "format": "GLB",
+      "size_kb": 159.48,
+      "meshes": 17,
+      "materials": 11
+    },
+    {
+      "container": "Leadscrew_Left",
+      "file": "Leadscrew_Left.glb",
+      "format": "GLB",
+      "size_kb": 253.84,
+      "meshes": 4,
+      "materials": 3
+    },
+    {
+      "container": "Leadscrew_Right",
+      "file": "Leadscrew_Right.glb",
+      "format": "GLB",
+      "size_kb": 253.85,
+      "meshes": 4,
+      "materials": 3
+    },
+    {
+      "container": "Extruder_Gear",
+      "file": "Extruder_Gear.glb",
+      "format": "GLB",
+      "size_kb": 59.48,
+      "meshes": 1,
+      "materials": 1
+    },
+    {
+      "container": "Filament_Spool",
+      "file": "Filament_Spool.glb",
+      "format": "GLB",
+      "size_kb": 240.32,
+      "meshes": 2,
+      "materials": 2
+    },
+    {
+      "container": "Nozzle_Tip",
+      "file": "Nozzle_Tip.glb",
+      "format": "GLB",
+      "size_kb": 11.81,
+      "meshes": 1,
+      "materials": 1
+    }
+  ]
+}

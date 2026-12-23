@@ -1,0 +1,38 @@
+Blender backups & temp files
+
+*.blend1
+*.blend2
+*.blend3
+*.blend@
+
+FreeCAD backups
+
+*.FCBak
+*.FCStd1
+
+Temporary glTF export buffers
+
+blender_export/*.bin.tmp
+
+Python cache
+
+pycache/
+*.py[cod]
+*.pyo
+
+PrusaSlicer binary gcode (keep plain .gcode samples)
+
+*.bgcode
+
+Rendered video/image outputs (optional — commit media/ previews explicitly)
+
+*.mp4
+*.mkv
+*.mov
+
+OS / Editor clutter
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
