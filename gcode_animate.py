@@ -835,21 +835,21 @@ def run_pipeline(gcode_path=None, save_blend_path=BLEND_OUTPUT_PATH):
     cum_arc = 0.0
     prev = None
     for m in raw_moves:
-    if prev is not None and m["extrude"]:
-        cum_arc += math.sqrt(
-            (m["x"] - prev["x"]) ** 2
-            + (m["y"] - prev["y"]) ** 2
-            + (m["z"] - prev["z"]) ** 2
-        )
-    moves.append({
-        "x": m["x"],
-        "y": m["y"],
-        "z": m["z"],
-        "e_cum": m["e"],
-        "extruding": m["extrude"],
-        "arc_len": cum_arc,
-    })
-    prev = m
+        if prev is not None and m["extrude"]:
+            cum_arc += math.sqrt(
+                (m["x"] - prev["x"]) ** 2
+                + (m["y"] - prev["y"]) ** 2
+                + (m["z"] - prev["z"]) ** 2
+            )
+        moves.append({
+            "x": m["x"],
+            "y": m["y"],
+            "z": m["z"],
+            "e_cum": m["e"],
+            "extruding": m["extrude"],
+            "arc_len": cum_arc,
+        })
+        prev = m
     print(f"  Parsed {len(moves)} moves | Total extruded length: {moves[-1]['arc_len']:.1f} mm | Max Z: {max(m['z'] for m in moves):.2f} mm | Cum E: {moves[-1]['e_cum']:.2f} mm")
 
     curve_obj = build_printed_curve(moves, imported["Bed_Z"])

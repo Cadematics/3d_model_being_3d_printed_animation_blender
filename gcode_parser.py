@@ -150,11 +150,15 @@ def parse_gcode_file(filepath: str, auto_center: bool = True, skip_purge_below_x
 
             x, y, z = nx, ny, nz
 
-    # Filter startup purge moves (e.g. X <= 10 mm lines near front-left edge)
-    # and auto-center around (0, 0) for Blender's centered PEI bed.
+    # Filter startup purge moves (e.g. X <= 10 mm lines near front-left edge on
+    # corner-origin beds) and auto-center around (0, 0) for Blender's centered PEI bed.
     extruding = [m for m in raw_moves if m["extrude"]]
     if auto_center and extruding:
-        main_pts = [m for m in extruding if m["x"] > skip_purge_below_x] or extruding
+        raw_min_x = min(m["x"] for m in extruding)
+        if raw_min_x >= 0.0:
+            main_pts = [m for m in extruding if m["x"] > skip_purge_below_x] or extruding
+        else:
+            main_pts = extruding
         min_x = min(m["x"] for m in main_pts)
         max_x = max(m["x"] for m in main_pts)
         min_y = min(m["y"] for m in main_pts)
