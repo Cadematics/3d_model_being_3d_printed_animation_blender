@@ -25,12 +25,24 @@ part1__.stl
 test.gcode
 
 # ==============================================================================
-# Rendered outputs (keep only curated README assets inside media/)
+# Remotion video projects, promo media & local render outputs
+# ==============================================================================
+remotion_video/
+remotion_video_*/
+animation_media/
+output/
+node_modules/
+
+# ==============================================================================
+# Rendered video, audio & image outputs (keep only curated assets inside media/)
 # ==============================================================================
 *.mp4
 *.mkv
 *.mov
 *.avi
+*.mp3
+*.wav
+*.m4a
 *.png
 *.jpg
 *.jpeg

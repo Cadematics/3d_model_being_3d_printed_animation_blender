@@ -4,6 +4,7 @@
 
 **Parametric FreeCAD Hardware Assembly · Automated glTF Kinematic Rig · Real-Time G-Code Simulation in Blender**
 
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Watch_Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=fEBsj8O6amc)
 [![FreeCAD](https://img.shields.io/badge/CAD-FreeCAD_Parametric-blue?style=for-the-badge)](CoreXY_3D_Printer.FCStd)
 [![Blender](https://img.shields.io/badge/Simulation-Blender_4.0+_Eevee-orange?style=for-the-badge)](gcode_animate.py)
 [![G-Code](https://img.shields.io/badge/Toolpaths-Any_Standard_G--Code-00b894?style=for-the-badge)](gcode_parser.py)
@@ -15,6 +16,18 @@
 <img src="media/hero_printing.gif" alt="CoreXY 3D Printer live G-code printing animation of twisted_vase.stl" width="100%"/>
 
 *Real G-code (`twisted_vase.gcode`, 17,647 moves) driving the full CoreXY kinematics — synchronized Y-gantry, X-toolhead, descending PEI build plate, dual T8×8 leadscrews, extruder gear, and filament spool.*
+
+</div>
+
+---
+
+## Watch the Full Video Walkthrough
+
+<div align="center">
+
+[![Watch the CoreXY 3D Printer Digital Twin demo on YouTube](https://img.youtube.com/vi/fEBsj8O6amc/maxresdefault.jpg)](https://www.youtube.com/watch?v=fEBsj8O6amc)
+
+**[Watch on YouTube →](https://www.youtube.com/watch?v=fEBsj8O6amc)**
 
 </div>
 
